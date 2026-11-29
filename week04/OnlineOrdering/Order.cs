@@ -25,7 +25,8 @@ public class Order
             productsTotal += product.GetTotalCost();
         }
 
-        double shippingCost = if (_customer.LivesInUsa())
+        double shippingCost;
+        if (_customer.LivesInUsa())
         {
             shippingCost = 5.0;
         }
