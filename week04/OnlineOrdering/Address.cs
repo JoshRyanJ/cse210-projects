@@ -7,12 +7,12 @@ public class Address
     private string _stateOrProvince;
     private string _country;
 
-    public Address(string string Address, string city, string stateOrProvince, string _country)
+    public Address(string Address, string city, string stateOrProvince, string country)
     {
         _streetAddress = _streetAddress;
         _city = city;
         _stateOrProvince = stateOrProvince;
-        _country = _country;
+        _country = country;
     }
 
     public string GetStreetAddress()

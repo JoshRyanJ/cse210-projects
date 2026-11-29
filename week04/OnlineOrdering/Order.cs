@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Text;
 
 public class Order
 {
@@ -10,7 +9,7 @@ public class Order
     public Order(Customer customer)
     {
         _customer = customer;
-        -_products = new List<Product>();
+        _products = new List<Product>();
     }
 
     public void AddProduct(Product product)
@@ -26,21 +25,28 @@ public class Order
             productsTotal += product.GetTotalCost();
         }
 
-        double shippingCost = _customer.LivesInUsa() ? 5.0 : 35.0;
+        double shippingCost = if (_customer.LivesInUsa())
+        {
+            shippingCost = 5.0;
+        }
+        else
+        {
+            shippingCost = 35.0;
+        }
+
         return productsTotal + shippingCost;
     }
 
     public string GetPackingLabel()
     {
-        StringBuilder labelBuilder = new StringBuilder();
-        labelBuilder.AppendLine("Packing Label:");
+        string label = "Packing Label:\n";
 
         foreach (Product product in _products)
         {
-            labelBuilder.AppendLine($"- {product.GetName()} (ID: {product.GetProductId()}) x{product.GetQuantity()}");
+            label += $"- {product.GetName()} (ID: {product.GetProductId()}) x{product.GetQuantity()}\n";
         }
 
-        return labelBuilder.ToString().TrimEnd();
+        return label.TrimEnd();
     }
 
     public string GetShippingLabel()
